@@ -3,7 +3,7 @@ const loginPage = [
     path: '/login',
     name: 'login',
     component: () =>
-      import(/* webpackChunkName: "Login" */ '../pages/login/Login')
+        import(/* webpackChunkName: "Login" */ '../pages/login/Login')
   }
 ]
 const screenPage = [
@@ -14,6 +14,16 @@ const screenPage = [
         import(/* webpackChunkName: "Login" */ '../pages/bigscreen/index.vue')
   }
 ]
+
+const centerPage = [
+  {
+    path: '/center',
+    name: 'center',
+    component: () =>
+        import(/* webpackChunkName: "Login" */ '../pages/main/routes/center/Center.vue')
+  }
+]
+
 const mainPage = [
   {
     path: '/',
@@ -23,7 +33,7 @@ const mainPage = [
     path: '/main',
     name: 'main',
     component: () =>
-      import(/* webpackChunkName: "Main" */ '../pages/main/Main'),
+        import(/* webpackChunkName: "Main" */ '../pages/main/Main'),
     children: [
       {
         path: 'first',
@@ -34,11 +44,11 @@ const mainPage = [
             )
       },
       {
-        path: 'second/second',
-        name: 'second',
+        path: 'center',
+        name: 'center',
         component: () =>
             import(
-              /* webpackChunkName: "First" */ '../pages/main/routes/second/Second'
+              /* webpackChunkName: "First" */ '../pages/main/routes/center/Center.vue'
             )
       },
       {
@@ -58,19 +68,19 @@ const errorPage = [
     path: '/notFound',
     name: 'notFound',
     component: () =>
-      import(/* webpackChunkName: "NotFound" */ '../pages/error/NotFound')
+        import(/* webpackChunkName: "NotFound" */ '../pages/error/NotFound')
   },
   {
     path: '/forbidden',
     name: 'forbidden',
     component: () =>
-      import(/* webpackChunkName: "Forbidden" */ '../pages/error/Forbidden')
+        import(/* webpackChunkName: "Forbidden" */ '../pages/error/Forbidden')
   },
   {
     path: '/badGateway',
     name: 'badGateway',
     component: () =>
-      import(/* webpackChunkName: "BadGateway" */ '../pages/error/BadGateway')
+        import(/* webpackChunkName: "BadGateway" */ '../pages/error/BadGateway')
   },
   {
     path: '*',
@@ -95,4 +105,4 @@ const errorPage = [
 // let arr = [1,2]
 // let arr1 = [3,4]
 // let arr2 = [...arr, ...arr1]
-export default [...loginPage, ...mainPage, ...errorPage, ...screenPage]
+export default [...loginPage, ...mainPage, ...errorPage, ...screenPage, ...centerPage]

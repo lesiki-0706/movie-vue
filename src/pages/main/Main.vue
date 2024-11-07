@@ -1,10 +1,10 @@
 <template>
-  <suncaper-layout
-    theme="dark"
-    :logo="logo"
-    :sidebar-list="sidebarList"
-    :logout="logout"
-  />
+    <suncaper-layout
+            theme="dark"
+            :logo="logo"
+            :sidebar-list="sidebarList"
+            :logout="logout"
+    />
 </template>
 
 <script>

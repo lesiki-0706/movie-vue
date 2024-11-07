@@ -40,7 +40,7 @@
     </div>
 </template>
 
-<script>
+<!--<script>
 import {userLogin} from '../../api/user'
 
 export default {
@@ -58,7 +58,7 @@ export default {
       // 登陆请求还没做
       // 怎么发请求？  必须依赖于 axios
       // 引入axios
-      // npm install axios --save
+      // npm install axios &#45;&#45;save
       // 字符串拼接方式发送get请求（不特别推荐）
       // loginName=admin&password=admin ===>  {loginName: 'admin',password: 'admin'}
       // axios.get('http://127.0.0.1:8585/login?loginName=' + this.form.username + '&password=' + this.form.password)
@@ -110,6 +110,52 @@ export default {
       })
     },
     register () {}
+  }
+}
+</script>-->
+
+<script>
+export default {
+  name: 'login',
+  data () {
+    return {
+      form: {
+        sn: '007', // 用户输入的账号
+        password: '123456' // 用户输入的密码
+      },
+      // 本地硬编码的用户信息，用于模拟登录
+      mockUser: {
+        sn: '007',
+        password: '123456'
+      }
+    }
+  },
+  methods: {
+    login () {
+      // 检查用户输入的账号和密码是否匹配硬编码用户信息
+      if (this.form.sn === this.mockUser.sn && this.form.password === this.mockUser.password) {
+        this.$message({
+          message: '登陆成功',
+          type: 'success'
+        })
+        this.$router.push({ path: '/main' }) // 假设登陆成功后跳转到主页面
+      } else {
+        this.$message({
+          message: '用户名或密码错误',
+          type: 'warning'
+        })
+      }
+    },
+    forgetpas () {
+      this.$message({
+        type: 'info',
+        message: '功能尚未开发额😥',
+        showClose: true
+      })
+    },
+    register () {
+      // 在这里添加注册逻辑（如果需要）
+    }
   }
 }
 </script>

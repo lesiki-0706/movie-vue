@@ -1,12 +1,12 @@
 export default {
-  whiteList: ['/', 'notFound', 'login', 'forbidden', 'badGateway', 'screen'],
+  whiteList: ['/', 'notFound', 'login', 'forbidden', 'badGateway', 'screen', 'center'],
   // 下边就定义什么角色能访问什么路由，*表示所有
   permissionMap: {
     1: {
       main: ['*']
     },
     2: {
-      main: ['userList']
+      main: ['*']
     },
     3: {
       main: ['*']

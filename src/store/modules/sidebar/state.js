@@ -5,29 +5,21 @@ export default {
         {
           path: '/main/first',
           icon: 'suncaper-menu-unfold',
-          title: '一级菜单1'
+          title: '搜索页面'
         },
         {
-          path: '/main/second',
+          path: '/main/center',
           icon: 'suncaper-menu-unfold',
-          title: '一级菜单2',
-          group: 'second',
-          children: [
-            {
-              path: '/main/second/second',
-              icon: 'suncaper-menu-unfold',
-              title: '二级菜单'
-            }
-          ]
+          title: '个人中心'
         }
       ]
     },
     2: {
       main: [
         {
-          path: '/main/userList',
-          icon: 'el-icon-s-check',
-          title: '母校行队伍管理'
+          path: '/main/first',
+          icon: 'suncaper-menu-unfold',
+          title: '搜索页面'
         }
       ]
     }
