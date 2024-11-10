@@ -26,9 +26,6 @@
                 <div>
                     <el-checkbox>记住密码</el-checkbox>
                 </div>
-                <div>
-                    <span class="shou" @click="forgetpas">忘记密码？</span>
-                </div>
             </div>
             <div class="butt">
                 <el-button type="primary" @click.native.prevent="login('form')"
@@ -40,93 +37,19 @@
     </div>
 </template>
 
-<!--<script>
-import {userLogin} from '../../api/user'
-
-export default {
-  name: 'login',
-  data () {
-    return {
-      form: {
-        sn: '007',
-        password: '123456'
-      }
-    }
-  },
-  methods: {
-    login (form) {
-      // 登陆请求还没做
-      // 怎么发请求？  必须依赖于 axios
-      // 引入axios
-      // npm install axios &#45;&#45;save
-      // 字符串拼接方式发送get请求（不特别推荐）
-      // loginName=admin&password=admin ===>  {loginName: 'admin',password: 'admin'}
-      // axios.get('http://127.0.0.1:8585/login?loginName=' + this.form.username + '&password=' + this.form.password)
-      // let obj = {
-      //   sn: this.form.sn,
-      //   password: this.form.password
-      // }
-      // 如果没有用我给的框架，实现第一个就行，不需要实现包装发请求
-      userLogin(this.form).then(res => {
-        // 封装之后的请求与没有封装的请求比较：
-        // 这里的res就是后端返回的json
-        // res.data就是后端真正返回的数据
-        if (res.status && res.data !== null) {
-          this.$message({
-            message: '登陆成功',
-            type: 'success'
-          })
-          this.$router.push({path: '/main'})
-        } else if (res.status) {
-          this.$message({
-            message: '用户名或密码错误',
-            type: 'warning'
-          })
-        }
-      })
-      // axios.get('/api/admin/login', {params: obj}).then(res => {
-      //   // 这里的res是axios封装过后的返回值
-      //   // res.data就是后端返回的json数据
-      //   // res.data.data才是后端真正返回的数据
-      //   if (res.data.data !== null) {
-      //     this.$message({
-      //       message: '登陆成功',
-      //       type: 'success'
-      //     })
-      //     this.$router.push({path: '/main'})
-      //   } else {
-      //     this.$message({
-      //       message: '用户名或密码错误',
-      //       type: 'warning'
-      //     })
-      //   }
-      // })
-    },
-    forgetpas () {
-      this.$message({
-        type: 'info',
-        message: '功能尚未开发额😥',
-        showClose: true
-      })
-    },
-    register () {}
-  }
-}
-</script>-->
-
 <script>
 export default {
   name: 'login',
   data () {
     return {
       form: {
-        sn: '007', // 用户输入的账号
-        password: '123456' // 用户输入的密码
+        sn: '', // 用户输入的账号
+        password: '' // 用户输入的密码
       },
       // 本地硬编码的用户信息，用于模拟登录
       mockUser: {
-        sn: '007',
-        password: '123456'
+        sn: '',
+        password: ''
       }
     }
   },
@@ -138,7 +61,7 @@ export default {
           message: '登陆成功',
           type: 'success'
         })
-        this.$router.push({ path: '/main' }) // 假设登陆成功后跳转到主页面
+        this.$router.push({path: '/main'}) // 假设登陆成功后跳转到主页面
       } else {
         this.$message({
           message: '用户名或密码错误',
@@ -146,15 +69,8 @@ export default {
         })
       }
     },
-    forgetpas () {
-      this.$message({
-        type: 'info',
-        message: '功能尚未开发额😥',
-        showClose: true
-      })
-    },
     register () {
-      // 在这里添加注册逻辑（如果需要）
+      this.$router.push({path: '/apply'}) // 点击注册时跳转到注册页面
     }
   }
 }

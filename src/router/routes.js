@@ -6,6 +6,14 @@ const loginPage = [
         import(/* webpackChunkName: "Login" */ '../pages/login/Login')
   }
 ]
+const applyPage = [
+  {
+    path: '/apply',
+    name: 'apply',
+    component: () =>
+        import(/* webpackChunkName: "Login" */ '../pages/login/apply.vue')
+  }
+]
 const screenPage = [
   {
     path: '/screen',
@@ -62,7 +70,6 @@ const mainPage = [
     ]
   }
 ]
-
 const errorPage = [
   {
     path: '/notFound',
@@ -105,4 +112,4 @@ const errorPage = [
 // let arr = [1,2]
 // let arr1 = [3,4]
 // let arr2 = [...arr, ...arr1]
-export default [...loginPage, ...mainPage, ...errorPage, ...screenPage, ...centerPage]
+export default [...loginPage, ...mainPage, ...errorPage, ...screenPage, ...centerPage, ...applyPage]
