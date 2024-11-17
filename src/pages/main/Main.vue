@@ -18,19 +18,18 @@ export default {
     return {
       logo: {
         src: logo,
-        alt: '上程数据',
-        firstDes: '上程数据',
-        secondDes: '广泛UE模板'
+        alt: '电影管家',
+        firstDes: '',
+        secondDes: '电影管家系统'
       }
     }
   },
   computed: {
     ...mapGetters({
-      userType: 'user/getUserType',
       getSidebarList: 'sidebar/getSidebarList'
     }),
     sidebarList () {
-      return this.getSidebarList(this.userType).main
+      return this.getSidebarList.main
     }
   },
   methods: {

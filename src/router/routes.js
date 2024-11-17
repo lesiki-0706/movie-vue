@@ -23,15 +23,6 @@ const screenPage = [
   }
 ]
 
-const centerPage = [
-  {
-    path: '/center',
-    name: 'center',
-    component: () =>
-        import(/* webpackChunkName: "Login" */ '../pages/main/routes/center/Center.vue')
-  }
-]
-
 const mainPage = [
   {
     path: '/',
@@ -112,4 +103,4 @@ const errorPage = [
 // let arr = [1,2]
 // let arr1 = [3,4]
 // let arr2 = [...arr, ...arr1]
-export default [...loginPage, ...mainPage, ...errorPage, ...screenPage, ...centerPage, ...applyPage]
+export default [...loginPage, ...mainPage, ...errorPage, ...screenPage, ...applyPage]

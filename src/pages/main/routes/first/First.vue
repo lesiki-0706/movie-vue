@@ -2,7 +2,7 @@
     <div class="movieInfo" :data="movie">
         <div class="input-area" style="margin-bottom: 50px">
             <el-input
-                v-model="input"
+                v-model="textarea1"
                 placeholder="请输入您的问题..."
                 @keyup.enter.native="sendMessageOne"
                 class="input-field"
@@ -61,8 +61,8 @@
                     v-model="shouCang">
                     <p>是否收藏该电影？</p>
                     <div style="text-align: right; margin: 0">
-                        <el-button type="primary" size="mini" @click="shouCang = false">确定</el-button>
                         <el-button size="mini" type="text" @click="shouCang = false">取消</el-button>
+                        <el-button type="primary" size="mini" @click="save">确定</el-button>
                     </div>
                     <el-button slot="reference" type="warning" style="position:fixed;top: 180px;right: 30px">收藏</el-button>
                 </el-popover>
@@ -113,9 +113,7 @@
                 </el-row>
             </div>
         </div>
-        <button class="aiBtn" @click="drawer = true" >
-            <img src="../../../../assets/images/robot2.png" alt="" width="80">
-        </button>
+        <img src="../../../../assets/images/robot2.png" alt="" width="150" @click="drawer = true" class="aiBtn">
         <el-drawer title="我是标题"
                    :visible.sync="drawer"
                    :with-header="false">
@@ -148,6 +146,8 @@
 </template>
 
 <script>
+// import {isFavourited} from "../../../../api/chat";
+
 export default {
   data () {
     return {
@@ -176,7 +176,11 @@ export default {
       messages: [],
       // avatar: localStorage.getItem('avatar'),
       avatar_bot: require('../../../../assets/images/robot.png'),
-      avatar: require('../../../../assets/images/user.png')
+      avatar: require('../../../../assets/images/user.png'),
+      favouriteMovie: {
+        mvName: '',
+        userId: ''
+      }
     }
   },
   methods: {
@@ -221,6 +225,11 @@ export default {
       this.$nextTick(() => {
         this.$refs.chatBox.scrollTop = this.$refs.chatBox.scrollHeight
       })
+    // },
+    // save () {
+    //     this.favouriteMovie.mvName=this.movie.name
+    //     this.user =
+    //     if(isFavourited())
     }
   }
 }
@@ -229,7 +238,7 @@ export default {
 <style scoped>
 .aiBtn{
     position:fixed;
-    bottom:30px;
+    bottom:10px;
     right:5px;
 }
 .movie-info-top {

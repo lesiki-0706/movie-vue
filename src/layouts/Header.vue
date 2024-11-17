@@ -16,7 +16,7 @@
           icon="suncaper-menu-unfold"
         />
       </a>
-      <span class="header-title text-center">欢迎您，{{userName}} {{roleName}}</span>
+      <span class="header-title text-center">欢迎您来到电影管家系统</span>
     </div>
     <div class="header-right">
       <s-icon

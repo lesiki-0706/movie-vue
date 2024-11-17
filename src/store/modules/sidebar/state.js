@@ -1,28 +1,17 @@
 export default {
   sidebarMap: {
-    1: {
-      main: [
-        {
-          path: '/main/first',
-          icon: 'suncaper-menu-unfold',
-          title: '搜索页面'
-        },
-        {
-          path: '/main/center',
-          icon: 'suncaper-menu-unfold',
-          title: '个人中心'
-        }
-      ]
-    },
-    2: {
-      main: [
-        {
-          path: '/main/first',
-          icon: 'suncaper-menu-unfold',
-          title: '搜索页面'
-        }
-      ]
-    }
+    main: [
+      {
+        path: '/main/first',
+        icon: 'suncaper-menu-unfold',
+        title: '搜索页面'
+      },
+      {
+        path: '/main/center',
+        icon: 'suncaper-menu-unfold',
+        title: '个人中心'
+      }
+    ]
   },
   sidebarTheme: {
     dark: {

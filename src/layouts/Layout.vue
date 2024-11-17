@@ -16,7 +16,6 @@
       :collapse="collapse"
       :logout="logout"
       :userName="userName"
-      :roleName="roleName"
     />
     <div class="layout-content" v-bar ref="scroll_div">
       <div>
@@ -54,14 +53,9 @@ export default {
   },
   computed: {
     ...mapGetters({
-      userType: 'user/getUserType',
       userName: 'user/getUserName',
-      getRoleName: 'role/getRoleName',
       getSidebarTheme: 'sidebar/getSidebarTheme'
     }),
-    roleName () {
-      return this.getRoleName(this.userType)
-    },
     sidebarBackgroundColor () {
       return this.getSidebarTheme(this.theme).background
     },

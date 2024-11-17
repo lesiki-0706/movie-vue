@@ -1,4 +1,4 @@
 export default {
-  getPermission: state => userType => state.permissionMap[userType],
+  getPermission: state => state.permissionMap,
   getWhiteList: state => state.whiteList
 }

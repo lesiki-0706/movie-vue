@@ -4,7 +4,7 @@ export const _getUserInfo = (errMsg) => http.GET('/api/auth/userInfo', {}, errMs
 // export const login = function (obj) {
 //   http.GET('/api/admin/login', obj)
 // }
-export const userLogin = obj => http.POST('/api/whitelistSetting/login', obj)
+export const userLogin = obj => http.POST('/api/user/login', obj)
 // 登出
 export const userLogout = () => http.GET('/api/whitelistSetting/logout')
 // 分页查询用户                               /api/whitelistSetting/pageList

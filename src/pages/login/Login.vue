@@ -8,13 +8,13 @@
                 <el-form>
                     <el-form-item>
                         <el-input
-                            v-model="form.sn"
+                            v-model="user.userName"
                             placeholder="请输入账号"
                         ></el-input>
                     </el-form-item>
                     <el-form-item>
                         <el-input
-                            v-model="form.password"
+                            v-model="user.userPassword"
                             clearable
                             placeholder="请输入密码"
                             show-password
@@ -25,10 +25,11 @@
             <div class="tool">
                 <div>
                     <el-checkbox>记住密码</el-checkbox>
+                    <el-button type="text" @click="visitor">游客登录</el-button>
                 </div>
             </div>
             <div class="butt">
-                <el-button type="primary" @click.native.prevent="login('form')"
+                <el-button type="primary" @click.native.prevent="login"
                 >登录</el-button
                 >
                 <el-button class="shou" @click="register">注册</el-button>
@@ -38,36 +39,49 @@
 </template>
 
 <script>
+import {userLogin} from '../../api/user'
+
 export default {
   name: 'login',
   data () {
     return {
-      form: {
-        sn: '', // 用户输入的账号
-        password: '' // 用户输入的密码
-      },
-      // 本地硬编码的用户信息，用于模拟登录
-      mockUser: {
-        sn: '',
-        password: ''
+      user: {
+        userName: '',
+        userPassword: ''
       }
+      // sn: '', // 用户输入的账号
+      // password: '' // 用户输入的密码
+      // },
+      // // 本地硬编码的用户信息，用于模拟登录
+      // mockUser: {
+      //   sn: '',
+      //   password: ''
     }
   },
   methods: {
     login () {
+      console.info(this.user)
       // 检查用户输入的账号和密码是否匹配硬编码用户信息
-      if (this.form.sn === this.mockUser.sn && this.form.password === this.mockUser.password) {
-        this.$message({
-          message: '登陆成功',
-          type: 'success'
-        })
-        this.$router.push({path: '/main'}) // 假设登陆成功后跳转到主页面
-      } else {
-        this.$message({
-          message: '用户名或密码错误',
-          type: 'warning'
-        })
-      }
+      userLogin(this.user).then(res => {
+        if (res.status && res.data !== null) {
+          this.$message({
+            message: '登陆成功',
+            type: 'success'
+          })
+          this.$router.push({path: '/main/'})
+        } else if (res.status) {
+          this.$message({
+            message: '用户名或密码错误',
+            type: 'warning'
+          })
+        }
+        console.info(res)
+      })
+    },
+    visitor () {
+      this.user.userName = '游客'
+      this.user.userPassword = '123456'
+      this.login()
     },
     register () {
       this.$router.push({path: '/apply'}) // 点击注册时跳转到注册页面

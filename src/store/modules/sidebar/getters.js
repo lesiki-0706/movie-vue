@@ -1,4 +1,4 @@
 export default {
-  getSidebarList: state => userType => state.sidebarMap[userType],
+  getSidebarList: state => state.sidebarMap,
   getSidebarTheme: state => theme => state.sidebarTheme[theme]
 }

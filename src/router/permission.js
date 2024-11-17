@@ -18,12 +18,12 @@ function findRoute (to, moduleObj, routeObj) {
   }
 }
 export default (store, routes, to, next) => {
-  let userType = store.getters['user/getUserType']
-  if (!userType) {
-    next(new Error('userType字段不能为空'))
-    return false
-  }
-  let protectedRoutes = store.getters['permission/getPermission'](userType)
+  // let userType = store.getters['user/getUserType']
+  // if (!userType) {
+  //   next(new Error('userType字段不能为空'))
+  //   return false
+  // }
+  let protectedRoutes = store.getters['permission/getPermission']
 
   let moduleName = to.matched[0].name
   if (!moduleName) {
