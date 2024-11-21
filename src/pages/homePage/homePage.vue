@@ -1,8 +1,8 @@
 <template>
   <div class="background">
-      <el-button type="text" class="loginBtn" size="medium" @click="$router.push({path: '/login'})">登录</el-button>
+      <el-button type="text" class="loginBtn" @click="$router.push({path: '/login'})">登录</el-button>
       <el-button type="text" class="signInBtn" @click="$router.push({path: '/apply'})">注册</el-button>
-      <el-button type="primary" class="btn" @click="goAsk">→直接查询电影相关信息</el-button>
+      <el-button type="primary" class="btn" @click="goAsk">→直接体验AI查询</el-button>
   </div>
 </template>
 
@@ -47,8 +47,25 @@ export default {
     background-size:100% 100%;
 }
 .loginBtn{
-    position: relative;
-    margin-top: 100px;
-    margin-right: 300px;
+    position: fixed;
+    top: 4%;
+    right:20%;
+    font-size: 20px;
+    color: #FFFFFF;
+}
+.signInBtn{
+    position: fixed;
+    top: 4%;
+    right:10%;
+    font-size: 20px;
+    color: #FFFFFF;
+}
+.btn{
+    position: fixed;
+    bottom: 7%;
+    left:7%;
+    font-size: 20px;
+    background-color: #4E7FEE;
+    padding: 20px 30px;
 }
 </style>
