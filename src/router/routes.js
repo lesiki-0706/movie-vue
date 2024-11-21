@@ -1,3 +1,11 @@
+const homePage = [
+  {
+    path: '/',
+    name: 'homePage',
+    component: () =>
+        import('../pages/homePage/homePage.vue')
+  }
+]
 const loginPage = [
   {
     path: '/login',
@@ -103,4 +111,4 @@ const errorPage = [
 // let arr = [1,2]
 // let arr1 = [3,4]
 // let arr2 = [...arr, ...arr1]
-export default [...loginPage, ...mainPage, ...errorPage, ...screenPage, ...applyPage]
+export default [...homePage, ...loginPage, ...mainPage, ...errorPage, ...screenPage, ...applyPage]

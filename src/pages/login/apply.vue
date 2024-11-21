@@ -68,11 +68,12 @@ export default {
 
       userRegister(userData)
         .then((res) => {
-          if (res.status && res.data) {
+          console.info(res)
+          if (res) {
             this.$message.success('注册成功，请登录')
             this.$router.push({ path: '/login' })
           } else {
-            this.$message.error(res.message || '注册失败')
+            this.$message.error(res.message || '用户名已存在，请重新注册')
           }
         })
         .catch((error) => {

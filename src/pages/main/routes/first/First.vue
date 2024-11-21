@@ -70,8 +70,8 @@
                     <el-col :span="8">
                         <div class="movie-info-top-left">
                             <!--                                    <img class="image" :src="movie.pic"/>-->
-                            <img src="../../../../assets/images/moviePic.png" alt="" width="400" height="512">
-                        </div>
+                            <img :src="movie.pic" alt="" width="400" height="512" referrerpolicy="no-referrer">
+                      </div>
                     </el-col>
 
                     <el-col :span="16">
@@ -172,7 +172,7 @@ export default {
         time: '1994-09-10(多伦多电影节) / 1994-10-14(美国)',
         from: '美国',
         type: '剧情 / 犯罪',
-        pic: '../../assets/images/moviePic.png'},
+        pic: 'https://bkimg.cdn.bcebos.com/pic/e7cd7b899e510fb30f24e313f578df95d143ad4ba656?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,h_1000'},
       messages: [],
       // avatar: localStorage.getItem('avatar'),
       avatar_bot: require('../../../../assets/images/robot.png'),

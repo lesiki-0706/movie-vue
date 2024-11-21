@@ -34,7 +34,7 @@ router.beforeEach((to, from, next) => {
         // 权限校验
         permission(store, routes, to, next)
       } else {
-        next({ name: 'login' })
+        next({ name: 'homePage' })
         // switch (res.code) {
         //   case -500:
         //     next({ name: 'badGateway' })

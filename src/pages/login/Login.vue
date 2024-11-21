@@ -39,7 +39,8 @@
 </template>
 
 <script>
-import {userLogin} from '../../api/user'
+import {userLogin, userLogout} from '../../api/user'
+import store from '../../store'
 
 export default {
   name: 'login',
@@ -62,20 +63,26 @@ export default {
     login () {
       console.info(this.user)
       // 检查用户输入的账号和密码是否匹配硬编码用户信息
-      userLogin(this.user).then(res => {
-        if (res.status && res.data !== null) {
-          this.$message({
-            message: '登陆成功',
-            type: 'success'
-          })
-          this.$router.push({path: '/main/'})
-        } else if (res.status) {
-          this.$message({
-            message: '用户名或密码错误',
-            type: 'warning'
-          })
-        }
-        console.info(res)
+      userLogout().then(res => {
+        // 清除前端的用户
+        store.dispatch('user/clearUserInfo')
+        userLogin(this.user).then(res => {
+          if (res.status && res.data !== null) {
+            if (res.data.userName !== '游客') {
+              this.$message({
+                message: '登陆成功',
+                type: 'success'
+              })
+            }
+            this.$router.push({path: '/main/first'})
+          } else if (res.status) {
+            this.$message({
+              message: '用户名或密码错误',
+              type: 'warning'
+            })
+          }
+          console.info(res)
+        })
       })
     },
     visitor () {
