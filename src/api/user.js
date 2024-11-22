@@ -10,7 +10,7 @@ export const userRegister = (obj) => http.POST('/api/user/adduser', obj)
 // 用户注册
 export const updateUser = (data) => http.PUT('/api/user/update', data)
 // 更新用户信息接口
-export const userLogout = () => http.GET('/api/whitelistSetting/logout')
+export const userLogout = () => http.GET('/api/user/logout')
 // 分页查询用户                               /api/whitelistSetting/pageList
 export const userList = (obj) => http.GET('/api/whitelistSetting/pageList', obj)
 // 删除用户1
