@@ -2,18 +2,10 @@
     <div class="container">
         <header>
             <h1>个人中心</h1>
-            <div class="settings">
-                <el-button type="text" @click="dialogVisible = true">修改个人信息</el-button>
-            </div>
+            <el-button @click="openDialog" type="primary">修改个人信息</el-button>
         </header>
 
-        <div class="stats">
-            <div>
-                <p>用户名: {{ username }}</p>
-            </div>
-        </div>
-
-        <!-- 输入框：根据ID或其他字段搜索 -->
+        <!-- 搜索框 -->
         <el-input
             placeholder="根据Id、电影名、类型查询"
             v-model="inputVal"
@@ -21,33 +13,46 @@
             clearable
         ></el-input>
 
-        <!-- 表格部分 -->
+        <!-- 电影列表 -->
         <el-table :data="paginatedData" style="width: 100%">
-            <el-table-column prop="id" label="ID" width="180"></el-table-column>
-            <el-table-column prop="name" label="电影名" width="180"></el-table-column>
-            <el-table-column
-                prop="picture"
-                label="电影海报"
-                fit="contain"
-                width="200px"
-                height="150px"
-            >
+            <el-table-column prop="id" label="ID" width="180">
                 <template slot-scope="scope">
-                    <el-image :src="scope.row.picture" alt="电影海报" fit="contain" />
+                    <div>{{ scope.row.movieId }}</div>
                 </template>
             </el-table-column>
-            <el-table-column prop="type" label="电影类型"></el-table-column>
-            <el-table-column prop="content" label="电影简介"></el-table-column>
-            <el-table-column label="操作" prop="do">
+            <el-table-column prop="name" label="电影名" width="180">
                 <template slot-scope="scope">
-                    <el-button size="16px" type="text" @click="handleEdit(scope.$index, scope.row)">
-                        取消收藏
-                    </el-button>
+                    <div>{{ scope.row.movieName }}</div>
+                </template>
+            </el-table-column>
+            <el-table-column prop="type" label="电影类型">
+                <template slot-scope="scope">
+                    <div>{{ scope.row.movieType }}</div>
+                </template>
+            </el-table-column>
+            <el-table-column prop="content" label="电影导演">
+                <template slot-scope="scope">
+                    <div>{{ scope.row.movieDirector }}</div>
+                </template>
+            </el-table-column>
+            <el-table-column prop="content" label="国家">
+                <template slot-scope="scope">
+                    <div>{{ scope.row.movieNation }}</div>
+                </template>
+            </el-table-column>
+            <el-table-column prop="content" label="语言">
+                <template slot-scope="scope">
+                    <div>{{ scope.row.movieLanguage }}</div>
+                </template>
+            </el-table-column>
+            <el-table-column label="操作" width="150">
+                <template slot-scope="scope">
+                    <el-button type="text" @click="cancelFavourite(scope.row.movieId)">取消收藏</el-button>
                 </template>
             </el-table-column>
         </el-table>
 
-        <!-- 分页部分 -->
+        <!-- 分页组件 -->
         <el-pagination
             :current-page="currentPage"
             :page-size="pageSize"
@@ -56,146 +61,164 @@
             @current-change="handlePageChange"
         ></el-pagination>
 
-        <!-- 修改信息的弹窗 -->
-        <el-dialog title="修改个人信息" :visible.sync="dialogVisible" width="30%" :before-close="handleClose">
-      <span>
-        <el-form ref="form" :model="form" label-width="80px">
-          <el-form-item label="用户名">
-            <el-input v-model="form.name"></el-input>
-          </el-form-item>
-          <el-form-item label="用户密码">
-            <el-input type="password" v-model="form.password"></el-input>
-          </el-form-item>
-        </el-form>
-      </span>
-            <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="saveUserInfo">确定</el-button>
-      </span>
+        <!-- 修改用户信息弹窗 -->
+        <el-dialog
+            title="编辑用户信息"
+            :visible.sync="dialogVisible"
+            @close="resetForm"
+        >
+            <el-form :label-width="formLabelWidth">
+                <el-form-item label="用户ID">
+                    <el-input v-model="userInfo.userChangeId" disabled></el-input>
+                </el-form-item>
+
+                <el-form-item label="用户名">
+                    <el-input v-model="userInfo.userName" placeholder="请输入用户名"></el-input>
+                </el-form-item>
+
+                <el-form-item label="密码">
+                    <el-input v-model="userInfo.userPassword" placeholder="请输入密码" type="password"></el-input>
+                </el-form-item>
+            </el-form>
+
+            <div slot="footer" class="dialog-footer">
+                <el-button @click="resetForm">取消</el-button>
+                <el-button type="primary" @click="saveUserInfo">保存</el-button>
+            </div>
         </el-dialog>
     </div>
 </template>
 
 <script>
+import { getFavouriteMovies, deleteFavouriteMovie } from '../../../../api/favouriteMovie'
+import {mapGetters} from 'vuex'
+import {editUser} from '../../../../api/user'
+
 export default {
-  name: 'Center',
   data () {
     return {
-      username: '007',
       inputVal: '', // 搜索框的值
       currentPage: 1, // 当前页
-      pageSize: 4, // 每页显示的记录数
-      tableData: [
-        {
-          id: 1,
-          name: '电影1',
-          picture: require('../../../../assets/images/bg.jpg'),
-          content: '电影1简介',
-          type: '动作'
-        },
-        {
-          id: 2,
-          name: '电影2',
-          picture: require('../../../../assets/images/bg.jpg'),
-          content: '电影2简介',
-          type: '喜剧'
-        },
-        {
-          id: 3,
-          name: '电影3',
-          picture: require('../../../../assets/images/bg.jpg'),
-          content: '电影3简介',
-          type: '科幻'
-        },
-        {
-          id: 4,
-          name: '电影4',
-          picture: require('../../../../assets/images/bg.jpg'),
-          content: '电影4简介',
-          type: '剧情'
-        },
-        {
-          id: 5,
-          name: '电影5',
-          picture: require('../../../../assets/images/bg.jpg'),
-          content: '电影5简介',
-          type: '冒险'
-        },
-        {
-          id: 6,
-          name: '电影6',
-          picture: require('../../../../assets/images/bg.jpg'),
-          content: '电影6简介',
-          type: '悬疑'
-        },
-        {
-          id: 7,
-          name: '电影7',
-          picture: require('../../../../assets/images/bg.jpg'),
-          content: '电影7简介',
-          type: '恐怖'
-        },
-        {
-          id: 8,
-          name: '电影8',
-          picture: require('../../../../assets/images/bg.jpg'),
-          content: '电影8简介',
-          type: '纪录片'
-        }
-      ],
-      form: {
-        name: '',
-        password: ''
+      pageSize: 5, // 每页显示的记录数
+      userId: 1, // 假设当前用户 ID 为 1
+      movies: [], // 收藏的电影列
+      dialogVisible: false, // 弹窗显示状态
+      userInfo: {
+        userChangeId: '',
+        userName: '',
+        userPassword: ''
       },
-      dialogVisible: false
+      formLabelWidth: '80px' // 表单标签宽度
     }
   },
   computed: {
-    // 根据当前页和每页显示的数据量来切割数据
+    ...mapGetters({
+      userId: 'user/getUserId'
+    }),
+    filteredData () {
+      const query = this.inputVal.trim().toLowerCase()
+      if (!Array.isArray(this.movies) || this.movies.length === 0) return [] // 确保数据有效
+      return this.movies.filter(item => {
+        return (
+          !query ||
+                    (item.movieId && item.movieId.toString().includes(query)) ||
+                    (item.movieName && item.movieName.toLowerCase().includes(query)) ||
+                    (item.movieType && item.movieType.toLowerCase().includes(query))
+        )
+      })
+    },
     paginatedData () {
       const start = (this.currentPage - 1) * this.pageSize
       const end = this.currentPage * this.pageSize
-      return this.filteredData.slice(start, end)
-    },
-    // 过滤后的数据
-    filteredData () {
-      const query = this.inputVal.trim().toLowerCase()
-      return this.tableData.filter(item => {
-        return (
-          !query ||
-                    item.id.toString().includes(query) ||
-                    item.name.toLowerCase().includes(query) ||
-                    item.type.toLowerCase().includes(query)
-        )
-      })
+      return Array.isArray(this.filteredData) ? this.filteredData.slice(start, end) : [] // 确保处理结果是数组
     }
   },
   methods: {
-    // 搜索功能
-    Search_table () {
-      this.currentPage = 1 // 每次搜索时，重置为第一页
-    },
-    // 弹窗关闭的回调
-    handleClose (done) {
-      this.$confirm('确认关闭？')
-        .then(() => {
-          done()
+    fetchMovies () {
+      // 使用计算属性获取的 this.userId
+      getFavouriteMovies(this.userId)
+        .then(response => {
+          console.log('Fetched data:', response.data) // 打印返回的数据
+          if (response.data && Array.isArray(response.data)) {
+            this.movies = response.data
+          } else {
+            this.movies = [] // 确保即使数据格式不对，this.movies 也会是一个空数组
+          }
         })
-        .catch(() => {})
+        .catch(error => {
+          console.error('Failed to fetch movies:', error)
+          this.movies = [] // 出错时也确保清空列表
+        })
     },
-    // 保存修改的用户信息
-    saveUserInfo () {
-      console.log('保存修改的个人信息:', this.form)
-      this.dialogVisible = false
+
+    cancelFavourite (movieId) {
+      if (!movieId) {
+        this.$message.error('无效的电影ID')
+        return
+      }
+      // 使用计算属性获取的 this.userId
+      deleteFavouriteMovie(this.userId, movieId)
+        .then(() => {
+          this.$message.success('取消收藏成功')
+          this.fetchMovies() // 刷新收藏列表
+        })
+        .catch(error => {
+          console.error('Failed to delete movie:', error)
+        })
     },
-    // 分页处理
+
+    Search_table () {
+      this.currentPage = 1 // 搜索时重置页码
+      this.fetchMovies() // 刷新数据
+    },
+
     handlePageChange (page) {
       this.currentPage = page
     },
-    // 取消收藏操作
-    handleEdit (index, row) {
-      console.log(`取消收藏: ${row.name}`)
+
+    openDialog () {
+      // 打开弹窗时加载用户信息
+      this.userInfo.userChangeId = this.userId || '' // 从 Vuex 中加载当前用户 ID
+      // 模拟加载其他用户信息，可以通过接口获取
+      this.userInfo.userName = localStorage.getItem('userName') || ''
+      this.userInfo.userPassword = '' // 密码默认不显示，需重新输入
+      this.dialogVisible = true
+    },
+
+    resetForm () {
+      // 重置表单
+      this.userInfo = {
+        userChangeId: '',
+        userName: '',
+        userPassword: ''
+      }
+      this.dialogVisible = false
+    },
+
+    async saveUserInfo () {
+      try {
+        // 调用 API 编辑用户信息
+        const response = await editUser({
+          userId: this.userInfo.userChangeId,
+          userName: this.userInfo.userName,
+          userPassword: this.userInfo.userPassword
+        })
+
+        if (response) {
+          this.$message.success('用户信息已保存')
+          this.dialogVisible = false
+        } else {
+          this.$message.error('保存失败：用户名可能已存在')
+        }
+      } catch (error) {
+        console.error('保存用户信息失败', error)
+        this.$message.error('保存失败：服务器异常')
+      }
     }
+  },
+
+  created () {
+    this.fetchMovies() // 初始化时加载数据
   }
 }
 </script>
