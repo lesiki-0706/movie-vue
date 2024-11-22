@@ -6,7 +6,11 @@ export const _getUserInfo = (errMsg) => http.GET('/api/auth/userInfo', {}, errMs
 // }
 export const userLogin = obj => http.POST('/api/user/login', obj)
 // 登出
-export const userLogout = () => http.GET('/api/whitelistSetting/logout')
+export const userRegister = (obj) => http.POST('/api/user/addUser', obj)
+// 用户注册
+export const updateUser = (data) => http.PUT('/api/user/update', data)
+// 更新用户信息接口
+export const userLogout = () => http.GET('/api/user/logout')
 // 分页查询用户                               /api/whitelistSetting/pageList
 export const userList = (obj) => http.GET('/api/whitelistSetting/pageList', obj)
 // 删除用户1
