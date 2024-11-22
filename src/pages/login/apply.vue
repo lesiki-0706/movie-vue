@@ -54,6 +54,18 @@ export default {
   },
   methods: {
     register () {
+      if (!this.user.userName) {
+        this.$message.error('用户名不能为空，请输入用户名')
+        return
+      }
+      if (!this.user.userPassword) {
+        this.$message.error('密码不能为空，请输入密码')
+        return
+      }
+      if (this.user.userPassword.length < 6) {
+        this.$message.error('密码长度必须超过6个字符，请重新输入')
+        return
+      }
       // 确保两次密码一致
       if (this.user.userPassword !== this.user.confirmPassword) {
         this.$message.error('两次输入的密码不一致，请重新输入')
@@ -94,7 +106,7 @@ export default {
     width: 100%;
     height: 100%;
     min-width: 1000px;
-    background-image: url("../../assets/images/bg.jpg");
+    background-image: url("../../assets/images/mo.jpg");
     background-size: 100% 100%;
     background-position: center center;
     overflow: auto;
