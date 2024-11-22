@@ -50,14 +50,14 @@ export default {
     position: fixed;
     top: 4%;
     right:20%;
-    font-size: 20px;
+    font-size: 30px;
     color: #FFFFFF;
 }
 .signInBtn{
     position: fixed;
     top: 4%;
     right:10%;
-    font-size: 20px;
+    font-size: 30px;
     color: #FFFFFF;
 }
 .btn{
