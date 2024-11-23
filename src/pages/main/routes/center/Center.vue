@@ -77,7 +77,12 @@
                 </el-form-item>
 
                 <el-form-item label="密码">
-                    <el-input v-model="userInfo.userPassword" placeholder="请输入密码" type="password"></el-input>
+                    <el-input
+                        v-model="userInfo.userPassword"
+                        placeholder="请输入密码"
+                        type="password"
+                        @blur="validatePassword(userInfo.userPassword)"
+                    ></el-input>
                 </el-form-item>
             </el-form>
 
@@ -133,6 +138,17 @@ export default {
     }
   },
   methods: {
+    validatePassword (password) {
+      if (!password) {
+        this.$message.error('密码不能为空，请输入密码')
+        return false
+      }
+      if (password.length < 6) {
+        this.$message.error('密码长度必须超过6个字符，请重新输入')
+        return false
+      }
+      return true
+    },
     async fetchMovies () {
       // 获取 userId
       const userId = this.userId
@@ -203,6 +219,11 @@ export default {
 
     async saveUserInfo () {
       try {
+        // 验证密码是否合法
+        if (!this.validatePassword(this.userInfo.userPassword)) {
+          return
+        }
+
         // 调用 API 编辑用户信息
         const response = await editUser({
           userId: this.userInfo.userChangeId,
