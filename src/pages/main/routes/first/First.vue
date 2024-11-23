@@ -15,39 +15,54 @@
                 <el-col :span="4"><p style="color: #FFFFFF">.</p></el-col>
                 <el-col :span="16">
                     <span class="demonstration">猜你喜欢</span>
-                    <el-carousel ref="carousel"
-                                 class="carousel-first"
-                                 trigger="hover"
-                                 :interval="3000"
-                                 height="25rem"
-                                 type="card"
-                                 arrow="always">
-                        <el-carousel-item v-for="item in 4" :key="item">
-                            <h3 class="small">{{ item }}</h3>
+                    <el-carousel
+                        ref="carousel"
+                        class="carousel-first"
+                        trigger="hover"
+                        :interval="3000"
+                        height="35rem"
+                        type="card"
+                        arrow="always"
+                    >
+                        <el-carousel-item
+                            class="item"
+                            v-for="item in recommendMovie3"
+                            :key="item.movieId">
+                            <el-image class="img" :src="item.moviePoster" alt="电影海报" referrerpolicy="no-referrer"></el-image>
                         </el-carousel-item>
                     </el-carousel>
                     <span class="demonstration">评分最高</span>
-                    <el-carousel ref="carousel"
-                                 class="carousel-first"
-                                 trigger="hover"
-                                 :interval="3000"
-                                 height="25rem"
-                                 type="card"
-                                 arrow="always">
-                        <el-carousel-item v-for="item in 4" :key="item">
-                            <h3 class="small">{{ item }}</h3>
+                    <el-carousel
+                        ref="carousel"
+                        class="carousel-first"
+                        trigger="hover"
+                        :interval="3000"
+                        height="35rem"
+                        type="card"
+                        arrow="always"
+                    >
+                        <el-carousel-item
+                            class="item"
+                            v-for="item in recommendMovie1"
+                            :key="item.movieId">
+                                <el-image class="img" :src="item.moviePoster" alt="电影海报" referrerpolicy="no-referrer"></el-image>
                         </el-carousel-item>
                     </el-carousel>
                     <span class="demonstration">最多人看</span>
-                    <el-carousel ref="carousel"
-                                 class="carousel-first"
-                                 trigger="hover"
-                                 :interval="3000"
-                                 height="25rem"
-                                 type="card"
-                                 arrow="always">
-                        <el-carousel-item v-for="item in 4" :key="item">
-                            <h3 class="small">{{ item }}</h3>
+                    <el-carousel
+                        ref="carousel"
+                        class="carousel-first"
+                        trigger="hover"
+                        :interval="3000"
+                        height="35rem"
+                        type="card"
+                        arrow="always"
+                    >
+                        <el-carousel-item
+                            class="item"
+                            v-for="item in recommendMovie2"
+                            :key="item.movieId">
+                            <el-image class="img" :src="item.moviePoster" alt="电影海报" referrerpolicy="no-referrer"></el-image>
                         </el-carousel-item>
                     </el-carousel>
                 </el-col>
@@ -70,7 +85,7 @@
                     <el-col :span="8">
                         <div class="movie-info-top-left">
                             <!--                                    <img class="image" :src="movie.pic"/>-->
-                            <img :src="movie.pic" alt="" width="400" height="512" referrerpolicy="no-referrer">
+                            <img :src="movie.moviePoster" alt="" width="400" height="512" referrerpolicy="no-referrer">
                       </div>
                     </el-col>
 
@@ -78,33 +93,42 @@
                         <div class="movie-info-top-right">
                             <!-- 电影名 -->
                             <div class="movie-name">
-                                {{ movie.name }}
+                                {{ movie.movieName }}
                             </div>
                             <el-row>
                                 <el-col :span="20">
                                     <div class="each">
                                         <span>导演：</span>
-                                        <span>{{ movie.director }}</span>
+                                        <span>{{ movie.movieDirector }}</span>
                                     </div>
                                     <div class="each">
                                         <span>类型：</span>
-                                        <span>{{ movie.type }}</span>
+                                        <span>{{ movie.movieType }}</span>
                                     </div>
                                     <div class="each">
                                         <span>制片国家/地区：</span>
-                                        <span>{{ movie.from }}</span>
+                                        <span>{{ movie.movieNation }}</span>
                                     </div>
                                     <div class="each">
                                         <span>语言：</span>
-                                        <span>{{ movie.language }}</span>
+                                        <span>{{ movie.movieLanguage }}</span>
                                     </div>
                                     <div class="each">
                                         <span>主演：</span>
-                                        <span>{{ movie.mainActors }}</span>
+                                        <span>{{ movie.movieCast }}</span>
+                                    </div>
+                                    <div class="each">
+                                        <span>上映时间：</span>
+                                        <span>{{ movie.movieRelease }}</span>
                                     </div>
                                     <div class="each">
                                         <span>简介：</span>
-                                        <span>{{ movie.instruction }}</span>
+                                        <span>{{ movie.movieReview }}</span>
+                                    </div>
+                                    <div class="each">
+                                        <span style="color: #ff9900">
+                                            更多相关信息可以点右下角机器人查询~
+                                        </span>
                                     </div>
                                 </el-col>
                             </el-row>
@@ -149,11 +173,14 @@
 // import {isFavourited} from "../../../../api/chat";
 
 import {mapGetters} from 'vuex'
-import {checkFilm, collectFilm, chatAI, movieQA} from '../../../../api/chat'
+import {checkFilm, collectFilm, chatAI, movieQA, rankMovie} from '../../../../api/chat'
 
 export default {
   data () {
     return {
+      recommendMovie1: [],
+      recommendMovie2: [],
+      recommendMovie3: [],
       textarea1: '',
       shouCang: false,
       drawer: false,
@@ -163,24 +190,16 @@ export default {
         userId: '',
         movieId: ''
       },
-      movie: {movieId: 3,
-        name: '肖申克的救赎',
-        mainActors: '蒂姆·罗宾斯 / 摩根·弗里曼 / 鲍勃·冈顿 / 威廉·桑德勒 / 克兰西·布朗 / 吉尔·贝罗斯 / 马克·罗斯顿 / 詹姆斯·惠特摩 / 杰弗里·德曼 / ' +
-                    '拉里·布兰登伯格 / 尼尔·吉恩托利 / 布赖恩·利比 / 大卫·普罗瓦尔 / 约瑟夫·劳格诺 / 祖德·塞克利拉 / 保罗·麦克兰尼 / 芮妮·布莱恩 / 阿方索·弗里曼 ' +
-                    '/ V·J·福斯特 / 弗兰克·梅德拉诺 / 马克·迈尔斯 / 尼尔·萨默斯 / 耐德·巴拉米 / 布赖恩·戴拉特 / 唐·麦克马纳斯',
-        director: '弗兰克·德拉邦特',
-        editor: '斯蒂芬·埃德温·金、弗兰克·德拉邦特',
-        language: '英语',
-        instruction: '一场谋杀案使银行家安迪（蒂姆•罗宾斯 Tim Robbins 饰）蒙冤入狱，谋杀妻子及其情人的指控将囚禁他终生。在肖申克监狱的首次现身就让监狱“大哥”瑞德' +
-                    '（摩根•弗里曼 Morgan Freeman 饰）对他另眼相看。瑞德帮助他搞到一把石锤和一幅女明星海报，两人渐成患难 之交。很快，安迪在监狱里大显其才，担当监狱图书管理员，' +
-                    '并利用自己的金融知识帮助监狱官避税，引起了典狱长的注意，被招致麾下帮助典狱长洗黑钱。偶然一次，他得知一名新入狱的小偷能够作证帮他洗脱谋杀罪。燃起一丝希望的安迪找' +
-                    '到了典狱长，希望他能帮自己翻案。阴险伪善的狱长假装答应安迪，背后却派人杀死小偷，让他唯一能合法出狱的希望泯灭。沮丧的安迪并没有绝望，在一个电闪雷鸣的风雨夜' +
-                    '，一场暗藏几十年的越狱计划让他自我救赎，重获自由！老朋友瑞德在他的鼓舞和帮助下，也勇敢地奔向自由。',
-        lastTime: '142分钟',
-        time: '1994-09-10(多伦多电影节) / 1994-10-14(美国)',
-        from: '美国',
-        type: '剧情 / 犯罪',
-        pic: 'https://bkimg.cdn.bcebos.com/pic/e7cd7b899e510fb30f24e313f578df95d143ad4ba656?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,h_1000'},
+      movie: {movieCast: '',
+        movieDirector: '',
+        movieId: -1,
+        movieLanguage: '',
+        movieName: '',
+        movieNation: '',
+        moviePoster: '',
+        movieRelease: '',
+        movieReview: '',
+        movieType: ''},
       messages: [],
       // avatar: localStorage.getItem('avatar'),
       avatar_bot: require('../../../../assets/images/robot.png'),
@@ -192,6 +211,18 @@ export default {
     }
   },
   methods: {
+    getRecommend () {
+      console.info(1)
+      rankMovie(1).then(res => {
+        this.recommendMovie1 = res.data
+        rankMovie(2).then(res => {
+          this.recommendMovie2 = res.data
+          rankMovie(3).then(res => {
+            this.recommendMovie3 = res.data
+          })
+        })
+      })
+    },
     sendMessageOne () {
       this.ask = true
       console.log('消息:', this.input)
@@ -201,6 +232,24 @@ export default {
       this.input = ''
       movieQA(textarea).then(res => {
         console.info(res)
+        if (!res.data) {
+          this.ask = false
+          this.$message({
+            message: '查询失败，请重新查询',
+            type: 'warning'
+          })
+        } else {
+          this.movie.movieId = res.data.movieId
+          this.movie.movieCast = res.data.movieCast
+          this.movie.movieDirector = res.data.movieDirector
+          this.movie.movieName = res.data.movieName
+          this.movie.movieLanguage = res.data.movieLanguage
+          this.movie.movieNation = res.data.movieNation
+          this.movie.moviePoster = res.data.moviePoster
+          this.movie.movieRelease = res.data.movieRelease
+          this.movie.movieType = res.data.movieType
+          this.movie.movieReview = res.data.movieReview
+        }
       })
     },
     sendMessageMore () {
@@ -228,11 +277,13 @@ export default {
     save () {
       checkFilm(this.userId, this.movie.movieId).then(res => {
         console.info(res)
-        if (res) {
+        if (!res) {
           this.filmCollection.userId = this.userId
           this.filmCollection.movieId = this.movie.movieId
-          collectFilm(this.filmCollection).then(res => {
-            console.info(res)
+          collectFilm(this.filmCollection)
+          this.$message({
+            message: '收藏成功',
+            type: 'success'
           })
         } else {
           this.$message({
@@ -242,6 +293,9 @@ export default {
         }
       })
     }
+  },
+  created () {
+    this.getRecommend()
   },
   computed: {
     ...mapGetters({
@@ -294,10 +348,11 @@ export default {
     /*color: white;*/
     margin-top: 1rem;
     max-width: 100%;
+    padding: 10px;
 }
 
 .movie-info-top-right .rate {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     margin-left: 2rem;
     margin-top: 5px;
     width: 30%;
@@ -387,20 +442,26 @@ export default {
     height: 200px;
     background-image: url("../../../../assets/images/moviePic.png");
 }
-.el-carousel__item h3 {
-    color: #475669;
-    font-size: 14px;
-    opacity: 0.75;
-    line-height: 150px;
-    margin: 0;
+/deep/ .el-carousel__item {
+    left: 6%;
 }
 
-.el-carousel__item:nth-child(2n) {
-    background-color: #99a9bf;
+/deep/ .el-carousel__button {
+    background-color: #545c64;
+    border-radius: 5px;
+    color: #ffffff;
 }
 
-.el-carousel__item:nth-child(2n+1) {
-    background-color: #d3dce6;
+.item {
+    width: 25rem;
+    height: 100%;
+    margin: 0 auto;
+
+    .img {
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+    }
 }
 
 .chat-box {
