@@ -83,10 +83,14 @@
                 </el-popover>
                 <el-row>
                     <el-col :span="8">
-                        <div class="movie-info-top-left">
+                        <div class="movie-info-top-left" v-if="movie.moviePoster===''||movie.moviePoster.isEmpty">
+                            <!--                                    <img class="image" :src="movie.pic"/>-->
+                            <img src="../../../../assets/images/noPoster.png" alt="" width="400" height="512" >
+                        </div>
+                        <div class="movie-info-top-left" v-else>
                             <!--                                    <img class="image" :src="movie.pic"/>-->
                             <img :src="movie.moviePoster" alt="" width="400" height="512" referrerpolicy="no-referrer">
-                      </div>
+                        </div>
                     </el-col>
 
                     <el-col :span="16">
@@ -285,23 +289,31 @@ export default {
       })
     },
     save () {
-      this.shouCang = false
-      checkFilm(this.userId, this.movie.movieId).then(res => {
-        if (!res) {
-          this.filmCollection.userId = this.userId
-          this.filmCollection.movieId = this.movie.movieId
-          collectFilm(this.filmCollection)
-          this.$message({
-            message: '收藏成功',
-            type: 'success'
-          })
-        } else {
-          this.$message({
-            message: '已收藏该电影',
-            type: 'warning'
-          })
-        }
-      })
+      if (this.userName === '游客') {
+        this.$message({
+          message: '请登录',
+          type: 'warning'
+        })
+        this.$router.push({path: '/login'})
+      } else {
+        this.shouCang = false
+        checkFilm(this.userId, this.movie.movieId).then(res => {
+          if (!res) {
+            this.filmCollection.userId = this.userId
+            this.filmCollection.movieId = this.movie.movieId
+            collectFilm(this.filmCollection)
+            this.$message({
+              message: '收藏成功',
+              type: 'success'
+            })
+          } else {
+            this.$message({
+              message: '已收藏该电影',
+              type: 'warning'
+            })
+          }
+        })
+      }
     }
   },
   created () {

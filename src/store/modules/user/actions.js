@@ -16,5 +16,9 @@ export default {
     // 清除前端用户信息
     commit(types.SET_USER_ID, null)
     commit(types.SET_USER_NAME, null)
+  },
+  async updateUserInfo ({ commit }, newName) {
+    // 更改前端用户信息
+    commit(types.SET_USER_NAME, newName)
   }
 }
