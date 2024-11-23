@@ -64,7 +64,7 @@
                         <el-button size="mini" type="text" @click="shouCang = false">取消</el-button>
                         <el-button type="primary" size="mini" @click="save">确定</el-button>
                     </div>
-                    <el-button slot="reference" type="warning" style="position:fixed;top: 180px;right: 30px">收藏</el-button>
+                    <el-button slot="reference" type="warning" style="position:fixed;top: 180px;right: 30px" size="medium">收藏</el-button>
                 </el-popover>
                 <el-row>
                     <el-col :span="8">
@@ -148,6 +148,9 @@
 <script>
 // import {isFavourited} from "../../../../api/chat";
 
+import {mapGetters} from 'vuex'
+import {checkFilm, collectFilm, chatAI, movieQA} from '../../../../api/chat'
+
 export default {
   data () {
     return {
@@ -156,7 +159,12 @@ export default {
       drawer: false,
       ask: false,
       input: '',
-      movie: {name: '肖申克的救赎',
+      filmCollection: {
+        userId: '',
+        movieId: ''
+      },
+      movie: {movieId: 3,
+        name: '肖申克的救赎',
         mainActors: '蒂姆·罗宾斯 / 摩根·弗里曼 / 鲍勃·冈顿 / 威廉·桑德勒 / 克兰西·布朗 / 吉尔·贝罗斯 / 马克·罗斯顿 / 詹姆斯·惠特摩 / 杰弗里·德曼 / ' +
                     '拉里·布兰登伯格 / 尼尔·吉恩托利 / 布赖恩·利比 / 大卫·普罗瓦尔 / 约瑟夫·劳格诺 / 祖德·塞克利拉 / 保罗·麦克兰尼 / 芮妮·布莱恩 / 阿方索·弗里曼 ' +
                     '/ V·J·福斯特 / 弗兰克·梅德拉诺 / 马克·迈尔斯 / 尼尔·萨默斯 / 耐德·巴拉米 / 布赖恩·戴拉特 / 唐·麦克马纳斯',
@@ -187,21 +195,13 @@ export default {
     sendMessageOne () {
       this.ask = true
       console.log('消息:', this.input)
-      if (this.input.trim() === '') return
-
+      if (this.textarea1.trim() === '') return
       this.messages.push({ type: 'user', content: this.input })
-      const userInput = this.input
+      const textarea = this.textarea1
       this.input = ''
-
-      setTimeout(() => {
-        this.messages.push({ type: 'bot',
-          content: `
-        您说了: ${userInput} \n
-        ` })
-        this.scrollToBottom()
-      }, 500)
-
-      this.scrollToBottom()
+      movieQA(textarea).then(res => {
+        console.info(res)
+      })
     },
     sendMessageMore () {
       console.log('消息:', this.input)
@@ -210,14 +210,13 @@ export default {
       this.messages.push({ type: 'user', content: this.input })
       const userInput = this.input
       this.input = ''
-
-      setTimeout(() => {
-        this.messages.push({ type: 'bot',
-          content: `
-        您说了: ${userInput} \n
-        ` })
-        this.scrollToBottom()
-      }, 500)
+      chatAI(userInput).then(res => {
+        setTimeout(() => {
+          this.messages.push({ type: 'bot',
+            content: res.data })
+          this.scrollToBottom()
+        }, 500)
+      })
 
       this.scrollToBottom()
     },
@@ -225,12 +224,30 @@ export default {
       this.$nextTick(() => {
         this.$refs.chatBox.scrollTop = this.$refs.chatBox.scrollHeight
       })
-    // },
-    // save () {
-    //     this.favouriteMovie.mvName=this.movie.name
-    //     this.user =
-    //     if(isFavourited())
+    },
+    save () {
+      checkFilm(this.userId, this.movie.movieId).then(res => {
+        console.info(res)
+        if (res) {
+          this.filmCollection.userId = this.userId
+          this.filmCollection.movieId = this.movie.movieId
+          collectFilm(this.filmCollection).then(res => {
+            console.info(res)
+          })
+        } else {
+          this.$message({
+            message: '已收藏该电影',
+            type: 'warning'
+          })
+        }
+      })
     }
+  },
+  computed: {
+    ...mapGetters({
+      userId: 'user/getUserId',
+      userName: 'user/getUserName'
+    })
   }
 }
 </script>
