@@ -92,7 +92,7 @@
 <script>
 import { getFavouriteMovies, deleteFavouriteMovie } from '../../../../api/favouriteMovie'
 import {mapGetters} from 'vuex'
-import {editUser} from '../../../../api/user'
+import {editUser, updateUser} from '../../../../api/user'
 
 export default {
   data () {
@@ -100,7 +100,6 @@ export default {
       inputVal: '', // 搜索框的值
       currentPage: 1, // 当前页
       pageSize: 5, // 每页显示的记录数
-      userId: 1, // 假设当前用户 ID 为 1
       movies: [], // 收藏的电影列
       dialogVisible: false, // 弹窗显示状态
       userInfo: {
@@ -134,21 +133,28 @@ export default {
     }
   },
   methods: {
-    fetchMovies () {
-      // 使用计算属性获取的 this.userId
-      getFavouriteMovies(this.userId)
-        .then(response => {
-          console.log('Fetched data:', response.data) // 打印返回的数据
-          if (response.data && Array.isArray(response.data)) {
-            this.movies = response.data
-          } else {
-            this.movies = [] // 确保即使数据格式不对，this.movies 也会是一个空数组
-          }
-        })
-        .catch(error => {
-          console.error('Failed to fetch movies:', error)
-          this.movies = [] // 出错时也确保清空列表
-        })
+    async fetchMovies () {
+      // 获取 userId
+      const userId = this.userId
+
+      if (!userId) {
+        this.$message.error('用户未登录或用户ID无效')
+        return
+      }
+
+      // 调用后端接口获取该用户的收藏电影
+      try {
+        const response = await getFavouriteMovies(userId)
+        if (response.data && Array.isArray(response.data)) {
+          this.movies = response.data // 设置电影数据
+        } else {
+          this.movies = [] // 如果没有数据，确保 movies 为一个空数组
+        }
+      } catch (error) {
+        console.error('获取收藏电影失败:', error)
+        this.movies = [] // 错误时清空电影列表
+        this.$message.error('获取电影信息失败')
+      }
     },
 
     cancelFavourite (movieId) {
@@ -213,6 +219,19 @@ export default {
       } catch (error) {
         console.error('保存用户信息失败', error)
         this.$message.error('保存失败：服务器异常')
+      }
+    },
+    async submitForm () {
+      try {
+        const response = await updateUser(this.userInfo)
+        if (response.code === 200) {
+          this.$message.success('用户信息更新成功')
+          this.userInfo = response.data // 更新本地用户数据
+        } else {
+          this.$message.error(response.message || '更新失败')
+        }
+      } catch (error) {
+        this.$message.error('网络错误，请稍后重试')
       }
     }
   },
