@@ -224,6 +224,16 @@ export default {
       })
     },
     sendMessageOne () {
+      this.movie.movieId = '载入中...'
+      this.movie.movieCast = '载入中...'
+      this.movie.movieDirector = '载入中...'
+      this.movie.movieName = '载入中...'
+      this.movie.movieLanguage = '载入中...'
+      this.movie.movieNation = '载入中...'
+      this.movie.moviePoster = 'https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fc-ssl.duitang.com%2Fuploads%2Fitem%2F201605%2F07%2F20160507160904_Gr2cF.thumb.1000_0.jpeg&refer=http%3A%2F%2Fc-ssl.duitang.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1734967302&t=d644efc464acaf70379862c1f8481724'
+      this.movie.movieRelease = '载入中...'
+      this.movie.movieType = '载入中...'
+      this.movie.movieReview = '载入中...'
       this.ask = true
       console.log('消息:', this.input)
       if (this.textarea1.trim() === '') return
@@ -275,8 +285,8 @@ export default {
       })
     },
     save () {
+      this.shouCang = false
       checkFilm(this.userId, this.movie.movieId).then(res => {
-        console.info(res)
         if (!res) {
           this.filmCollection.userId = this.userId
           this.filmCollection.movieId = this.movie.movieId
