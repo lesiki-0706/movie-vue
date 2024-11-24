@@ -241,7 +241,6 @@ export default {
       this.ask = true
       console.log('消息:', this.input)
       if (this.textarea1.trim() === '') return
-      this.messages.push({ type: 'user', content: this.input })
       const textarea = this.textarea1
       this.input = ''
       movieQA(textarea).then(res => {
