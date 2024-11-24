@@ -2,7 +2,7 @@
     <div class="container">
         <header>
             <h1>个人中心</h1>
-            <el-button @click="openDialog" type="primary">修改个人信息</el-button>
+            <el-button @click="openDialog" type="primary" style="margin-right: 60px">修改个人信息</el-button>
         </header>
 
         <!-- 搜索框 -->
@@ -15,9 +15,23 @@
 
         <!-- 电影列表 -->
         <el-table :data="paginatedData" style="width: 100%">
-            <el-table-column prop="id" label="ID" width="180">
+<!--            <el-table-column prop="id" label="ID" width="180">-->
+<!--                <template slot-scope="scope">-->
+<!--                    <div>{{ scope.row.movieId }}</div>-->
+<!--                </template>-->
+<!--            </el-table-column>-->
+            <el-table-column type="expand" width=20>
                 <template slot-scope="scope">
-                    <div>{{ scope.row.movieId }}</div>
+                    <div style="left: 50px"> <p>电影主演：</p>{{ scope.row.movieCast }}</div>
+                    <div style="max-width: 95%;right: 30px"><p>电影详情：</p>{{ scope.row.movieReview }}</div>
+                    <el-form label-position="left" inline class="demo-table-expand"></el-form>
+                </template>
+            </el-table-column>
+            <el-table-column prop="poster" label="电影海报" width="100">
+                <template slot-scope="scope">
+<!--                    <div>{{ scope.row.movieId }}</div>-->
+                    <img src="../../../../assets/images/noPoster.png" alt="" referrerpolicy="no-referrer" style="width: 100%;height: 100%" v-if="scope.row.moviePoster===''||scope.row.moviePoster.isEmpty">
+                    <img :src=scope.row.moviePoster alt="" referrerpolicy="no-referrer" style="width: 100%;height: 100%" v-else>
                 </template>
             </el-table-column>
             <el-table-column prop="name" label="电影名" width="180">
@@ -99,6 +113,7 @@
 import { getFavouriteMovies, deleteFavouriteMovie } from '../../../../api/favouriteMovie'
 import {mapGetters} from 'vuex'
 import {editUser, updateUser} from '../../../../api/user'
+import store from '../../../../store'
 
 export default {
   data () {
@@ -119,7 +134,8 @@ export default {
   },
   computed: {
     ...mapGetters({
-      userId: 'user/getUserId'
+      userId: 'user/getUserId',
+      userName: 'user/getUserName'
     }),
     filteredData () {
       const query = this.inputVal.trim().toLowerCase()
@@ -147,6 +163,15 @@ export default {
     }
   },
   methods: {
+    isVisitor () {
+      if (this.userName === '游客') {
+        this.$message({
+          message: '请登录',
+          type: 'warning'
+        })
+        this.$router.push({path: '/login'})
+      }
+    },
     validatePassword (password) {
       if (!password) {
         this.$message.error('密码不能为空，请输入密码')
@@ -237,6 +262,7 @@ export default {
 
         if (response) {
           this.$message.success('用户信息已保存')
+          store.dispatch('user/updateUserInfo', this.userInfo.userName)
           this.dialogVisible = false
         } else {
           this.$message.error('保存失败：用户名可能已存在')
@@ -262,6 +288,7 @@ export default {
   },
 
   created () {
+    this.isVisitor()
     this.fetchMovies() // 初始化时加载数据
   }
 }
