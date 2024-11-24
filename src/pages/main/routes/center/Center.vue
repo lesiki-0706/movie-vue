@@ -54,6 +54,7 @@
 
         <!-- 分页组件 -->
         <el-pagination
+            :key="paginationKey"
             :current-page="currentPage"
             :page-size="pageSize"
             :total="filteredData.length"
@@ -102,6 +103,7 @@ import {editUser, updateUser} from '../../../../api/user'
 export default {
   data () {
     return {
+      paginationKey: 0,
       inputVal: '', // 搜索框的值
       currentPage: 1, // 当前页
       pageSize: 5, // 每页显示的记录数
@@ -121,20 +123,27 @@ export default {
     }),
     filteredData () {
       const query = this.inputVal.trim().toLowerCase()
-      if (!Array.isArray(this.movies) || this.movies.length === 0) return [] // 确保数据有效
+      if (!Array.isArray(this.movies) || this.movies.length === 0) return []
       return this.movies.filter(item => {
         return (
           !query ||
-                    (item.movieId && item.movieId.toString().includes(query)) ||
-                    (item.movieName && item.movieName.toLowerCase().includes(query)) ||
-                    (item.movieType && item.movieType.toLowerCase().includes(query))
+                  (item.movieId && item.movieId.toString().includes(query)) ||
+                  (item.movieName && item.movieName.toLowerCase().includes(query)) ||
+                  (item.movieType && item.movieType.toLowerCase().includes(query))
         )
       })
     },
     paginatedData () {
+      // 在搜索结果的基础上进行分页
       const start = (this.currentPage - 1) * this.pageSize
       const end = this.currentPage * this.pageSize
-      return Array.isArray(this.filteredData) ? this.filteredData.slice(start, end) : [] // 确保处理结果是数组
+      return this.filteredData.slice(start, end) // 使用 filteredData 作为分页基础
+    }
+  },
+  watch: {
+    inputVal (newVal) {
+      this.currentPage = 1 // 每次搜索时，默认跳转到第一页
+      this.paginationKey += 1 // 更新 key 以强制刷新分页组件
     }
   },
   methods: {
@@ -187,11 +196,6 @@ export default {
         .catch(error => {
           console.error('Failed to delete movie:', error)
         })
-    },
-
-    Search_table () {
-      this.currentPage = 1 // 搜索时重置页码
-      this.fetchMovies() // 刷新数据
     },
 
     handlePageChange (page) {
