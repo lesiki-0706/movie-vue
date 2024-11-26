@@ -174,7 +174,7 @@ export default {
         this.$router.push({path: '/login'})
       }
     },
-    validatePassword (name,password) {
+    validatePassword (name, password) {
       if (!name) {
         this.$message.error('用户名不能为空，请输入用户名')
         return false
