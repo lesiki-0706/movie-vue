@@ -118,6 +118,8 @@ import store from '../../../../store'
 export default {
   data () {
     return {
+      illegal: '`~!@#$%^&*()_+-=【】、{}|：“；‘《》？/。，<>?.,":;[]（）——·！……',
+      i: 0,
       paginationKey: 0,
       inputVal: '', // 搜索框的值
       currentPage: 1, // 当前页
@@ -172,7 +174,17 @@ export default {
         this.$router.push({path: '/login'})
       }
     },
-    validatePassword (password) {
+    validatePassword (name,password) {
+      if (!name) {
+        this.$message.error('用户名不能为空，请输入用户名')
+        return false
+      }
+      for (this.i = 0; this.i < this.illegal.length; this.i++) {
+        if (name.indexOf(this.illegal.charAt(this.i)) !== -1) {
+          this.$message.error('用户名存在非法字符，请重新输入')
+          return false
+        }
+      }
       if (!password) {
         this.$message.error('密码不能为空，请输入密码')
         return false
@@ -180,6 +192,16 @@ export default {
       if (password.length < 6) {
         this.$message.error('密码长度必须超过6个字符，请重新输入')
         return false
+      }
+      if (password.length > 18) {
+        this.$message.error('密码长度不能超过18个字符，请重新输入')
+        return false
+      }
+      for (this.i = 0; this.i < this.illegal.length; this.i++) {
+        if (password.indexOf(this.illegal.charAt(this.i)) !== -1) {
+          this.$message.error('密码存在非法字符，请重新输入')
+          return false
+        }
       }
       return true
     },
@@ -249,7 +271,7 @@ export default {
     async saveUserInfo () {
       try {
         // 验证密码是否合法
-        if (!this.validatePassword(this.userInfo.userPassword)) {
+        if (!this.validatePassword(this.userInfo.userName, this.userInfo.userPassword)) {
           return
         }
 

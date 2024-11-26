@@ -49,7 +49,9 @@ export default {
         userName: '',
         userPassword: '',
         confirmPassword: ''
-      }
+      },
+      illegal: '`~!@#$%^&*()_+-=【】、{}|：“；‘《》？/。，<>?.,":;[]（）——·！……',
+      i: 0
     }
   },
   methods: {
@@ -58,13 +60,29 @@ export default {
         this.$message.error('用户名不能为空，请输入用户名')
         return
       }
+      for (this.i = 0; this.i < this.illegal.length; this.i++) {
+        if (this.user.userName.indexOf(this.illegal.charAt(this.i)) !== -1) {
+          this.$message.error('用户名存在非法字符，请重新输入')
+          return
+        }
+      }
       if (!this.user.userPassword) {
         this.$message.error('密码不能为空，请输入密码')
         return
       }
       if (this.user.userPassword.length < 6) {
-        this.$message.error('密码长度必须超过6个字符，请重新输入')
+        this.$message.error('密码长度必须大于等于6个字符，请重新输入')
         return
+      }
+      if (this.user.userPassword.length > 18) {
+        this.$message.error('密码长度不能超过18个字符，请重新输入')
+        return
+      }
+      for (this.i = 0; this.i < this.illegal.length; this.i++) {
+        if (this.user.userPassword.indexOf(this.illegal.charAt(this.i)) !== -1) {
+          this.$message.error('密码存在非法字符，请重新输入')
+          return
+        }
       }
       // 确保两次密码一致
       if (this.user.userPassword !== this.user.confirmPassword) {

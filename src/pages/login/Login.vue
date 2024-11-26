@@ -49,7 +49,9 @@ export default {
       user: {
         userName: '',
         userPassword: ''
-      }
+      },
+      illegal: '`~!@#$%^&*()_+-=【】、{}|：“；‘《》？/。，<>?.,":;[]（）——·！……',
+      i: 0
       // sn: '', // 用户输入的账号
       // password: '' // 用户输入的密码
       // },
@@ -61,7 +63,7 @@ export default {
   },
   methods: {
     login () {
-      console.info(this.user)
+      if (!this.verification()) return
       // 检查用户输入的账号和密码是否匹配硬编码用户信息
       userLogout().then(res => {
         // 清除前端的用户
@@ -84,6 +86,14 @@ export default {
           console.info(res)
         })
       })
+    },
+    verification () {
+      for (this.i = 0; this.i < this.illegal.length; this.i++) {
+        if (this.user.userName.indexOf(this.illegal.charAt(this.i)) !== -1) {
+          this.$message.error('用户名存在非法字符，请重新输入')
+          return false
+        }
+      }
     },
     visitor () {
       this.user.userName = '游客'
