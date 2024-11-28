@@ -88,11 +88,18 @@ export default {
       })
     },
     verification () {
+      if (!this.user.userName) {
+        this.$message.error('用户名不能为空，请输入用户名')
+        return
+      }
       for (this.i = 0; this.i < this.illegal.length; this.i++) {
         if (this.user.userName.indexOf(this.illegal.charAt(this.i)) !== -1) {
           this.$message.error('用户名存在非法字符，请重新输入')
           return false
         }
+      }
+      if (!this.user.userPassword) {
+        this.$message.error('密码不能为空，请输入密码')
       }
     },
     visitor () {
