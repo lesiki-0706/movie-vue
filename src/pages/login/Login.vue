@@ -68,9 +68,7 @@ export default {
       userLogout().then(res => {
         // 清除前端的用户
         store.dispatch('user/clearUserInfo')
-        console.info(222)
         userLogin(this.user).then(res => {
-          console.info(111)
           if (res.status && res.data !== null) {
             if (res.data.userName !== '游客') {
               this.$message({
